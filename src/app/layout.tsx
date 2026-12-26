@@ -1,0 +1,57 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import "@fontsource-variable/roboto";
+import "@fontsource-variable/fira-code";
+import "./globals.css";
+import { site } from "@/data/site";
+import { ThemeToggle } from "@/components/ThemeToggle";
+
+const description = `${site.name}. ${site.headline}`;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name}, ${site.role}`, template: `%s · ${site.name}` },
+  description,
+  openGraph: { type: "website", siteName: site.name, description },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0f12" },
+  ],
+};
+
+// Runs before paint so a saved or system theme never flashes.
+const themeScript = `try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <header className="wrap top">
+          <Link href="/" className="brand">{site.shortName}<span aria-hidden="true">_</span></Link>
+          <nav aria-label="Main">
+            <Link href="/#work">Projects</Link>
+            <Link href="/#experience">Experience</Link>
+            <Link href="/#about">About</Link>
+            <Link href="/#contact">Contact</Link>
+          </nav>
+          <ThemeToggle />
+        </header>
+        <main id="main">{children}</main>
+        <footer className="wrap foot">
+          <span>© {new Date().getFullYear()} {site.name}</span>
+          <a href={site.github}>GitHub</a>
+          <a href={site.linkedin}>LinkedIn</a>
+          <a href={`mailto:${site.email}`}>Email</a>
+        </footer>
+      </body>
+    </html>
+  );
+}
