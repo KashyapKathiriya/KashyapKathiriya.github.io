@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import "@fontsource-variable/roboto";
-import "@fontsource-variable/fira-code";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { site } from "@/data/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
