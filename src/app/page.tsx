@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -5,6 +6,8 @@ import { education, jobs } from "@/data/experience";
 import { Shot } from "@/components/Shot";
 import { ProjectLinks } from "@/components/ProjectLinks";
 import { CopyEmail } from "@/components/CopyEmail";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const host = (url: string) => new URL(url).host;
 

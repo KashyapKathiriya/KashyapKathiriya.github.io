@@ -9,9 +9,8 @@ export const site = {
   email: "kashyap16126@gmail.com",
   github: "https://github.com/KashyapKathiriya",
   linkedin: "https://linkedin.com/in/kashyap-kathiriya-dev",
-  url: process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000",
+  /** Change this if the site moves to another domain. */
+  url: "https://kashyapkathiriya.github.io",
   about: [
     "I work across the stack: React and Next.js interfaces, Node.js APIs and background workers, and PostgreSQL and Redis behind them.",
     "Lately that has meant workflow engines, retrieval (RAG) and MCP integrations. On my own time I build tools like TotumForge and put them online.",

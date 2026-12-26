@@ -1,6 +1,6 @@
 # Portfolio
 
-My personal site: [Next.js](https://nextjs.org), React and TypeScript, statically rendered.
+My personal site: [Next.js](https://nextjs.org), React and TypeScript, exported as static files to GitHub Pages: <https://kashyapkathiriya.github.io>
 
 ## Add a project
 
@@ -18,4 +18,8 @@ npm install
 npm run dev
 ```
 
-`npm run typecheck` and `npm run build` check it. It deploys to Vercel with no settings or environment variables.
+`npm run typecheck` and `npm run build` check it. The build writes the static site to `out/`, and `npm run preview` serves it.
+
+## Publish
+
+Every push to `main` runs `.github/workflows/pages.yml`, which builds and deploys. One-time setup: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.

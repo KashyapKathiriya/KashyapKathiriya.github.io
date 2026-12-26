@@ -1,8 +1,8 @@
 import type { StaticImageData } from "next/image";
-import totumHomeDark from "@/images/totumforge/home-dark.png";
-import totumHomeLight from "@/images/totumforge/home-light.png";
-import totumJson from "@/images/totumforge/json-dark.png";
-import totumTools from "@/images/totumforge/tools-dark.png";
+import totumHomeDark from "@/images/totumforge/home-dark.webp";
+import totumHomeLight from "@/images/totumforge/home-light.webp";
+import totumJson from "@/images/totumforge/json-dark.webp";
+import totumTools from "@/images/totumforge/tools-dark.webp";
 
 export type Shot = { src: StaticImageData; dark?: StaticImageData; alt: string; caption?: string };
 
