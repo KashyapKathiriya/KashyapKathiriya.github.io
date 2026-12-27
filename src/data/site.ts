@@ -1,26 +1,23 @@
-/** Everything about you lives here. Projects are in ./projects.ts. */
+/** Everything about you lives here. Projects are in ./projects.ts, jobs in ./experience.ts. */
 export const site = {
   name: "Kashyap Kathiriya",
-  shortName: "Kashyap",
   role: "Full Stack Developer",
-  headline: "I build web apps and AI workflow automation.",
+  place: "Surat, Gujarat, India",
+  headline: "Full stack developer building workflow engines, search and developer tools.",
   intro:
-    "Full stack developer in Surat, Gujarat, working with TypeScript, React, Next.js and Node.js.",
+    "I work at Empiric Infotech in Surat with TypeScript, Next.js, Node.js and PostgreSQL. On my own time I build the projects below.",
+  /** Shown under the Projects heading. */
+  projectsNote: "I build these with Claude Code, in small modules with tests. Projects without a live link run locally for now.",
   email: "kashyap16126@gmail.com",
   github: "https://github.com/KashyapKathiriya",
   linkedin: "https://linkedin.com/in/kashyap-kathiriya-dev",
   /** Change this if the site moves to another domain. */
   url: "https://kashyapkathiriya.github.io",
-  about: [
-    "I work across the stack: React and Next.js interfaces, Node.js APIs and background workers, and PostgreSQL and Redis behind them.",
-    "Lately that has meant workflow engines, retrieval (RAG) and MCP integrations. On my own time I build tools like TotumForge and put them online.",
-  ],
   skills: [
     { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "HTML", "CSS"] },
-    { group: "Frontend", items: ["React", "Next.js", "React Flow", "Angular", "Zustand", "TanStack Query", "Tailwind CSS", "Serwist (PWA)", "Docusaurus"] },
-    { group: "Backend and queues", items: ["Node.js", "Express", "REST APIs", "Zod", "BullMQ", "Background workers", "Server-Sent Events"] },
-    { group: "Databases and AI", items: ["PostgreSQL", "Prisma", "pgvector", "MongoDB", "Redis", "LLMs", "AI agents", "RAG", "MCP"] },
-    { group: "Integrations and auth", items: ["OAuth 2.0", "JWT", "Webhooks", "Google Workspace", "Atlassian", "Slack and Teams", "Telegram Bot API"] },
-    { group: "Testing and tooling", items: ["Vitest", "Playwright", "Docker Compose", "Git", "GitHub", "pnpm"] },
+    { group: "Frontend", items: ["React", "Next.js", "React Flow", "Angular", "Tailwind CSS", "Zustand", "TanStack Query"] },
+    { group: "Backend", items: ["Node.js", "Express", "BullMQ", "Zod", "REST APIs", "Server-Sent Events", "OAuth 2.0", "JWT"] },
+    { group: "Data and AI", items: ["PostgreSQL", "Prisma", "pgvector", "Redis", "MongoDB", "RAG", "MCP", "AI agents"] },
+    { group: "Tooling", items: ["Vitest", "Playwright", "Docker Compose", "Git", "pnpm"] },
   ],
 } as const;

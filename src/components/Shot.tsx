@@ -1,16 +1,30 @@
-import Image from "next/image";
 import type { Shot as ShotData } from "@/data/projects";
 
-export function Shot({ shot, address, priority }: { shot: ShotData; address?: string; priority?: boolean }) {
-  const common = { alt: shot.alt, sizes: "(max-width: 1100px) 100vw, 1040px", preload: priority };
+const WIDTHS = [640, 1280, 2080];
+
+/** Light and dark copies of one screenshot. The hidden one is lazy, so it is never downloaded. */
+export function Shot({ shot, sizes, eager, caption = true }: { shot: ShotData; sizes: string; eager?: boolean; caption?: boolean }) {
+  const image = (theme: "light" | "dark", className?: string) => (
+    <img
+      className={className}
+      src={`/shots/${shot.file}-${theme}-1280.webp`}
+      srcSet={WIDTHS.map((w) => `/shots/${shot.file}-${theme}-${w}.webp ${w}w`).join(", ")}
+      sizes={sizes}
+      width={1280}
+      height={800}
+      alt={shot.alt}
+      loading="lazy"
+      fetchPriority={eager ? "high" : undefined}
+      decoding="async"
+    />
+  );
   return (
     <figure className="shot">
-      <div className="window">
-        {address && <div className="window-bar" aria-hidden="true">{address}</div>}
-        <Image {...common} src={shot.src} className={shot.dark ? "only-light" : undefined} />
-        {shot.dark && <Image {...common} src={shot.dark} className="only-dark" />}
+      <div className="frame">
+        {image("light", shot.dark ? "only-light" : undefined)}
+        {shot.dark && image("dark", "only-dark")}
       </div>
-      {shot.caption && <figcaption>{shot.caption}</figcaption>}
+      {caption && shot.caption && <figcaption>{shot.caption}</figcaption>}
     </figure>
   );
 }

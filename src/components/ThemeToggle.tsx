@@ -1,14 +1,31 @@
 "use client";
 
+import { useEffect } from "react";
+import { applyTheme } from "./theme";
+
 export function ThemeToggle() {
+  useEffect(() => {
+    // Follow the system while the visitor has not chosen.
+    const query = matchMedia("(prefers-color-scheme: dark)");
+    const follow = () => {
+      try {
+        if (localStorage.getItem("theme")) return;
+      } catch {}
+      applyTheme(query.matches ? "dark" : "light");
+    };
+    follow();
+    query.addEventListener("change", follow);
+    return () => query.removeEventListener("change", follow);
+  }, []);
+
   function toggle() {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
     try {
       localStorage.setItem("theme", next);
     } catch {}
   }
+
   return (
     <button type="button" className="icon-button" onClick={toggle} aria-label="Switch between light and dark">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
