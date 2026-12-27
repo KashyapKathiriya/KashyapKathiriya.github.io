@@ -76,7 +76,7 @@ mark { background: var(--mark); color: var(--text); border-radius: 3px; }
 .section-note { color: var(--muted); margin-top: 0.4rem; }
 
 .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 2.5rem; }
-.feature.wide { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+.feature.wide { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 .feature:nth-of-type(odd):not(.wide) .feature-shot { order: 2; }
 .feature h3 { font-size: 1.375rem; margin: 0.5rem 0; }
 .feature h3 a, .row h4 a { color: var(--text); text-decoration: none; }
@@ -110,6 +110,8 @@ figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
 .row .row-text .row-stack, .row-stack { font: 400 0.75rem/1.6 var(--mono), monospace; color: var(--muted); margin: 0.3rem 0 0; }
 /* The whole row is one link target. */
 .row h4 a::after { content: ""; position: absolute; inset: 0; }
+.row h4 a:focus-visible { outline: none; }
+.row h4 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
 .row:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
 
 .job + .job { margin-top: 2rem; }
@@ -172,7 +174,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
 }
 @media (max-width: 36rem) {
   .top nav { order: 3; width: 100%; margin-left: -0.6rem; }
-  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.35rem; }
   .thumb { display: none; }
   .row-text { grid-row: 1; grid-column: 1 / -1; }
   .row > .status-tag { grid-row: 2; }

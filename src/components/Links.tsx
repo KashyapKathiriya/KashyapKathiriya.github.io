@@ -10,7 +10,7 @@ export function Links({ project, details }: { project: Project; details?: boolea
         </a>
       )}
       {details && (
-        <Link className="button" href={`/projects/${project.slug}/`} aria-label={`How ${project.name} works`}>
+        <Link className="button" href={`/projects/${project.slug}/`} aria-label={`How it works: ${project.name}`}>
           How it works
         </Link>
       )}

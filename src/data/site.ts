@@ -7,7 +7,7 @@ export const site = {
   intro:
     "I work at Empiric Infotech in Surat with TypeScript, Next.js, Node.js and PostgreSQL. On my own time I build the projects below.",
   /** Shown under the Projects heading. */
-  projectsNote: "I build these with Claude Code, in small modules with tests. Projects without a live link run locally for now.",
+  projectsNote: "I build these with Claude Code, in small modules with tests. Projects without a live link are not deployed yet.",
   email: "kashyap16126@gmail.com",
   github: "https://github.com/KashyapKathiriya",
   linkedin: "https://linkedin.com/in/kashyap-kathiriya-dev",

@@ -30,8 +30,8 @@ export const jobs: Job[] = [
         name: "RotationCal",
         stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Serwist (PWA)"],
         points: [
-          "Engineered one scheduling engine behind 20 shift, custody and team rota tools, with public holidays for four countries.",
-          "Built offline use, printable PDFs, calendar and CSV export, and shareable links.",
+          "Built one scheduling engine behind 20 shift, custody and team rota tools, with public holidays for four countries.",
+          "Added offline use, printable PDFs, calendar and CSV export, and shareable links.",
         ],
       },
       {

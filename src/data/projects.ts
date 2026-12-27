@@ -42,7 +42,7 @@ export const projects: Project[] = [
     facts: [
       { value: "274", label: "tools" },
       { value: "12", label: "categories" },
-      { value: "210", label: "tool pages drawn from a declaration alone" },
+      { value: "210", label: "tool pages generated from declarations" },
     ],
     problem:
       "Formatting JSON or merging two PDFs usually means a different website each time, and many of them want your file on their server. TotumForge puts those jobs in one place and does the work on your device.",
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     decisions: [
       { title: "One job, one worker", text: "Each engine job gets its own worker from the pool, so a stuck job can be ended without touching the others." },
       { title: "Cancel at once, clean up after", text: "Cancelling answers the page immediately. The worker then gets 250 ms to stop and be reused before it is terminated." },
-      { title: "Pages that cannot leak", text: "The security policy blocks outside connections. Only one small worker file, with its own policy, can reach the AI model you choose to connect." },
+      { title: "Outside connections blocked", text: "The security policy blocks outside connections. Only one small worker file, with its own policy, can reach the AI model you choose to connect." },
       { title: "Custom tools in a sandbox", text: "Code you write runs in a worker inside a sandboxed frame with no network, so it cannot read saved data or freeze the app." },
     ],
     limits: "Offline use covers only the pages you have already opened. The optional AI tools send text to the model you connect, after you agree.",

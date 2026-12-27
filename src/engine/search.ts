@@ -55,7 +55,7 @@ export function createSearch(docs: readonly Doc[], options: Options): Search {
     last && term.length > 1 ? [...postings.keys()].filter((key) => key.startsWith(term)) : postings.has(term) ? [term] : [];
 
   return (query, limit = 10) => {
-    const words = [...new Set(tokenise(query, aliases).map((t) => t.term))];
+    const words = [...new Set(tokenise(query, aliases, true).map((t) => t.term))];
     const groups = words.map((word, i) => expand(word, i === words.length - 1));
     const wanted = new Set(groups.flat());
     const found = new Map<number, { score: number; byField: number[]; words: number }>();

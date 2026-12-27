@@ -25,6 +25,11 @@ test("the word being typed matches as a prefix, earlier words do not", () => {
   assert.deepEqual(ids("webg"), ["map"]);
   assert.deepEqual(ids("webg ledger"), ["db"]);
 });
+test("-ies plurals fold, and a last stop word still works as a prefix", () => {
+  const one = createSearch([{ id: "q", fields: { text: "one query for total" } }], { weights: { text: 1 }, snippetFrom: ["text"] });
+  assert.equal(one("queries").length, 1);
+  assert.equal(one("to").length, 1);
+});
 test("documents with more of the words come first", () => assert.equal(ids("webhook postgres")[0], "db"));
 test("field shares add up to the score", () => {
   for (const hit of search("webhook postgres node")) {

@@ -42,7 +42,7 @@ export default function Resume() {
       <ul className="points">
         {projects.slice(0, 5).map((p) => (
           <li key={p.slug}>
-            <a href={`${site.url}/projects/${p.slug}/`}><strong>{p.name}</strong></a>: {p.summary}
+            <a href={`${site.url}/projects/${p.slug}/`}><strong>{p.name}</strong></a>: {p.summary} <span className="role">({p.stack.slice(0, 4).join(", ")})</span>
           </li>
         ))}
       </ul>
