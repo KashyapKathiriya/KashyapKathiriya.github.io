@@ -3,6 +3,12 @@ export const site = {
   name: "Kashyap Kathiriya",
   role: "Full Stack Developer",
   place: "Surat, Gujarat, India",
+  locality: "Surat",
+  region: "Gujarat",
+  country: "IN",
+  /** Search result snippet for the home page. Keep it under 160 characters. */
+  description:
+    "Kashyap Kathiriya, full stack developer in Surat, India. TypeScript, Next.js, Node.js and PostgreSQL projects, work experience and résumé.",
   headline: "Full stack developer building workflow engines, search and developer tools.",
   intro:
     "I work at Empiric Infotech in Surat with TypeScript, Next.js, Node.js and PostgreSQL. On my own time I build the projects below.",

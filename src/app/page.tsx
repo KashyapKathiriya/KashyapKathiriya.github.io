@@ -7,31 +7,27 @@ import { Shot } from "@/components/Shot";
 import { Links } from "@/components/Links";
 import { Status } from "@/components/Status";
 import { Search } from "@/components/Search";
+import { JsonLd } from "@/components/JsonLd";
+import { homeGraph } from "@/data/seo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: site.name, url: "/", description: site.headline, images: "/og/home.jpg" },
+  openGraph: { type: "website", siteName: site.name, url: "/", description: site.description, images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: site.headline }] },
 };
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
-  const person = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.name,
-    jobTitle: site.role,
-    url: site.url,
-    email: `mailto:${site.email}`,
-    sameAs: [site.github, site.linkedin],
-  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+      <JsonLd data={homeGraph} />
 
       <section className="wrap hero">
         <div>
-          <h1>{site.headline}</h1>
+          <h1>
+            <span className="kicker">{site.name}<span className="sr-only">: </span></span>
+            {site.headline}
+          </h1>
           <p className="lead">{site.intro}</p>
           <div className="actions">
             <a className="button primary" href={`mailto:${site.email}`}>Email me</a>

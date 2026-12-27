@@ -5,6 +5,8 @@ export type Project = {
   /** Used in the address: /projects/<slug>/ */
   slug: string;
   name: string;
+  /** Follows the name in the page title, so a search result says what the project is. */
+  tagline: string;
   year: number;
   /** One sentence, shown on the home page. */
   summary: string;
@@ -32,6 +34,7 @@ export const projects: Project[] = [
   {
     slug: "totumforge",
     name: "TotumForge",
+    tagline: "274 browser-based tools",
     year: 2026,
     featured: true,
     summary: "274 tools for code, text, PDFs, images and media that run in your browser, with no file uploads by default.",
@@ -64,6 +67,7 @@ export const projects: Project[] = [
   {
     slug: "quarry",
     name: "Quarry",
+    tagline: "developer docs search engine",
     year: 2026,
     featured: true,
     summary: "A search engine for six developer documentation sets, with the crawler, index and ranking written from scratch.",
@@ -94,6 +98,7 @@ export const projects: Project[] = [
   {
     slug: "holdwater",
     name: "Holdwater",
+    tagline: "contradiction checker for notes",
     year: 2026,
     featured: true,
     summary: "Paste study notes and see where they contradict each other, checked by a logic solver in the browser.",
@@ -123,6 +128,7 @@ export const projects: Project[] = [
   {
     slug: "assay",
     name: "Assay",
+    tagline: "search ranking lab",
     year: 2026,
     summary: "A lab for Quarry that shows why each result ranks where it does, and measures what changing the weights does.",
     stack: ["TypeScript", "Node.js", "Server-Sent Events", "SVG"],
@@ -150,6 +156,7 @@ export const projects: Project[] = [
   {
     slug: "hookscope",
     name: "Hookscope",
+    tagline: "webhook capture and replay",
     year: 2026,
     summary: "Captures webhooks at a private URL, shows them live, and lets you edit and resend them to your own server.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Server-Sent Events", "Zod", "Vitest"],
@@ -179,6 +186,7 @@ export const projects: Project[] = [
   {
     slug: "rolesift",
     name: "Rolesift",
+    tagline: "engineering job aggregator",
     year: 2026,
     summary: "Collects engineering openings from company job boards every hour, merges repeats and scores each against your skills.",
     stack: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "Zod", "GitHub Actions"],
@@ -209,6 +217,7 @@ export const projects: Project[] = [
   {
     slug: "wakeline",
     name: "Wakeline",
+    tagline: "cookieless web analytics",
     year: 2026,
     summary: "Website analytics without cookies: one small script, a collector on Cloudflare Workers and a separate dashboard.",
     stack: ["TypeScript", "React", "Hono", "Cloudflare Workers", "D1", "Playwright"],
@@ -239,6 +248,7 @@ export const projects: Project[] = [
   {
     slug: "sentleaf",
     name: "Sentleaf",
+    tagline: "revocable PDF links",
     year: 2026,
     summary: "Send a PDF as a link you can take back, and see how long each page was on screen.",
     stack: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "PDF.js", "Playwright"],
@@ -269,6 +279,7 @@ export const projects: Project[] = [
   {
     slug: "tastescape",
     name: "Tastescape",
+    tagline: "3D map of stories",
     year: 2026,
     summary: "A 3D map of 440 stories placed by taste, where readers mark favourites, add their own and get suggestions.",
     stack: ["JavaScript", "WebGL 2", "Cloudflare Workers", "D1"],

@@ -4,10 +4,13 @@ import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { PrintButton } from "@/components/PrintButton";
 
+const description = `Résumé of ${site.name}, ${site.role.toLowerCase()} in ${site.place}: experience, projects, skills and education.`;
+
 export const metadata: Metadata = {
   title: "Résumé",
-  description: `Résumé of ${site.name}, ${site.role.toLowerCase()} in ${site.place}.`,
+  description,
   alternates: { canonical: "/resume/" },
+  openGraph: { type: "profile", siteName: site.name, title: `Résumé · ${site.name}`, description, url: "/resume/", images: [{ url: "/og/home.jpg", width: 1200, height: 630, alt: site.headline }] },
 };
 
 const bare = (url: string) => url.replace(/^https:\/\//, "");

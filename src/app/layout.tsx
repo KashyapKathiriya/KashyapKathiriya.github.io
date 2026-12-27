@@ -9,13 +9,13 @@ import { COLORS } from "@/components/theme";
 const sans = localFont({ src: "../fonts/geist.woff2", variable: "--sans", weight: "100 900" });
 const mono = localFont({ src: "../fonts/geist-mono.woff2", variable: "--mono", weight: "100 900" });
 
-const description = `${site.name}. ${site.headline}`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}, ${site.role}`, template: `%s · ${site.name}` },
-  description,
-  openGraph: { type: "website", siteName: site.name, description },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  openGraph: { type: "website", siteName: site.name, description: site.description },
   twitter: { card: "summary_large_image" },
 };
 

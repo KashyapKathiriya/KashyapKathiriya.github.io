@@ -6,6 +6,8 @@ import { site } from "@/data/site";
 import { Shot } from "@/components/Shot";
 import { Links } from "@/components/Links";
 import { Status } from "@/components/Status";
+import { JsonLd } from "@/components/JsonLd";
+import { projectGraph } from "@/data/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }));
@@ -17,13 +19,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   const url = `/projects/${slug}/`;
-  const images = `/og/${slug}.jpg`;
+  const images = [{ url: `/og/${slug}.jpg`, width: 1200, height: 630, alt: project.cover.alt }];
+  const title = `${project.name}: ${project.tagline}`;
   return {
-    title: project.name,
+    title,
     description: project.summary,
     alternates: { canonical: url },
-    openGraph: { type: "website", siteName: site.name, title: project.name, description: project.summary, url, images },
-    twitter: { card: "summary_large_image", title: project.name, description: project.summary, images },
+    openGraph: { type: "website", siteName: site.name, title, description: project.summary, url, images },
+    twitter: { card: "summary_large_image", title, description: project.summary, images },
   };
 }
 
@@ -37,6 +40,7 @@ export default async function ProjectPage({ params }: Props) {
   const sizes = "(max-width: 68rem) calc(100vw - 2.5rem), 66rem";
   return (
     <article className="wrap case">
+      <JsonLd data={projectGraph(project)} />
       <p><Link href="/#work" className="more"><span aria-hidden="true">←</span> All projects</Link></p>
       <header className="case-head">
         <Status project={project} />
