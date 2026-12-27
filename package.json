@@ -10,7 +10,7 @@
     "build": "next build",
     "preview": "python3 -m http.server --directory out 3000",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test test/*.test.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
     "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
