@@ -34,16 +34,16 @@ export const projects: Project[] = [
   {
     slug: "totumforge",
     name: "TotumForge",
-    tagline: "274 browser-based tools",
+    tagline: "600+ browser-based tools",
     year: 2026,
     featured: true,
-    summary: "274 tools for code, text, PDFs, images and media that run in your browser, with no file uploads by default.",
+    summary: "Over 600 tools for code, text, PDFs, images and media that run in your browser, with no file uploads by default.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Web Workers", "WebGL", "Playwright"],
     live: "https://totumforge-app.vercel.app",
     code: "https://github.com/KashyapKathiriya/totumforge-app",
     cover: { file: "totumforge", dark: true, alt: "TotumForge home page with the JSON formatter running on an example" },
     facts: [
-      { value: "274", label: "tools" },
+      { value: "600+", label: "tools" },
       { value: "12", label: "categories" },
       { value: "210", label: "tool pages generated from declarations" },
     ],
@@ -62,7 +62,7 @@ export const projects: Project[] = [
       { title: "Custom tools in a sandbox", text: "Code you write runs in a worker inside a sandboxed frame with no network, so it cannot read saved data or freeze the app." },
     ],
     limits: "Offline use covers only the pages you have already opened. The optional AI tools send text to the model you connect, after you agree.",
-    more: { file: "totumforge-2", dark: true, alt: "TotumForge list of all 274 tools with its category menu", caption: "All tools, by category" },
+    more: { file: "totumforge-2", dark: true, alt: "TotumForge list of tools with its category menu", caption: "All tools, by category" },
   },
   {
     slug: "quarry",
